@@ -9,12 +9,8 @@ import { AppComponent } from './app.component';
 
 // Services
 import { AsvsDataService } from './services/asvs-data.service';
-import { AuthService } from './services/auth.service';
 import { AssessmentService } from './services/assessment.service';
 import { ExportService } from './services/export.service';
-
-// Guards
-import { AuthGuard } from './guards/auth.guard';
 
 // Atoms
 import { BadgeComponent } from './components/atoms/badge/badge.component';
@@ -44,7 +40,6 @@ import { MainLayoutComponent } from './components/templates/main-layout/main-lay
 // Pages
 import { DashboardPageComponent } from './components/pages/dashboard-page/dashboard-page.component';
 import { CategoryPageComponent } from './components/pages/category-page/category-page.component';
-import { LoginPageComponent } from './components/pages/login-page/login-page.component';
 
 /**
  * Factory function to load ASVS data before the app starts.
@@ -83,7 +78,6 @@ export function initializeApp(http: HttpClient, asvsService: AsvsDataService) {
     // Pages
     DashboardPageComponent,
     CategoryPageComponent,
-    LoginPageComponent,
   ],
   imports: [
     BrowserModule,
@@ -94,10 +88,8 @@ export function initializeApp(http: HttpClient, asvsService: AsvsDataService) {
   ],
   providers: [
     AsvsDataService,
-    AuthService,
     AssessmentService,
     ExportService,
-    AuthGuard,
     {
       provide: APP_INITIALIZER,
       useFactory: initializeApp,

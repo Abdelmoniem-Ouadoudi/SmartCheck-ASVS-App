@@ -1,11 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Router } from '@angular/router';
 import { CategoryInfo } from '../../../models/asvs.model';
-import { AuthService } from '../../../services/auth.service';
 
 /**
  * ORGANISM: CategorySidebar
- * A vertical navigation sidebar with user info, logout, and category links.
+ * A vertical navigation sidebar with category links.
  */
 @Component({
   selector: 'app-category-sidebar',
@@ -29,19 +27,6 @@ import { AuthService } from '../../../services/auth.service';
         <div class="sidebar__brand-text">
           <span class="sidebar__brand-name">SmartCheck</span>
           <span class="sidebar__brand-sub">ASVS Assessment</span>
-        </div>
-      </div>
-
-      <!-- User info -->
-      <div class="sidebar__user">
-        <div class="sidebar__user-avatar">
-          <span class="material-icon">account_circle</span>
-        </div>
-        <div class="sidebar__user-info">
-          <span class="sidebar__user-name">{{ currentUser }}</span>
-          <button class="sidebar__logout-btn" (click)="onLogout()">
-            <span class="material-icon" style="font-size:16px">logout</span> Sign out
-          </button>
         </div>
       </div>
 
@@ -169,54 +154,6 @@ import { AuthService } from '../../../services/auth.service';
       letter-spacing: 0.02em;
     }
 
-    /* User section */
-    .sidebar__user {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 20px 16px;
-      border-bottom: 1px solid #f3f4f6;
-    }
-    .sidebar__user-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #eef2ff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #6366f1;
-      flex-shrink: 0;
-    }
-    .sidebar__user-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      flex: 1;
-      min-width: 0;
-    }
-    .sidebar__user-name {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #374151;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .sidebar__logout-btn {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: none;
-      border: none;
-      font-size: 0.72rem;
-      color: #9ca3af;
-      cursor: pointer;
-      padding: 0;
-      transition: color 0.15s;
-    }
-    .sidebar__logout-btn:hover { color: #ef4444; }
-
     .sidebar__section-title {
       padding: 16px 20px 8px;
       font-size: 0.7rem;
@@ -284,15 +221,7 @@ export class CategorySidebarComponent {
   @Input() activeSlug: string = '';
   @Output() categorySelect = new EventEmitter<string>();
 
-  currentUser = '';
   sidebarOpen = false;
-
-  constructor(
-    private authService: AuthService,
-    private router: Router
-  ) {
-    this.currentUser = this.authService.getCurrentUser();
-  }
 
   /** Toggle sidebar on mobile */
   toggleSidebar(): void {
@@ -304,10 +233,4 @@ export class CategorySidebarComponent {
     this.sidebarOpen = false;
   }
 
-  /** Handle logout */
-  onLogout(): void {
-    this.authService.logout();
-    this.router.navigate(['/login']);
-    this.closeSidebar();
-  }
 }
